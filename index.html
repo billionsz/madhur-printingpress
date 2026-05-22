@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Madhur Printing Press – Premium Print Services, Narnaul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --gold:        #C9A84C;
+    --gold-light:  #E2C97E;
+    --gold-dark:   #9A7830;
+    --ink:         #0E0C09;
+    --ink-soft:    #1C1810;
+    --parchment:   #F7F2EA;
+    --cream:       #EDE5D0;
+    --warm-white:  #FBF8F3;
+    --text-muted:  #8A7A60;
+    --serif:       'Playfair Display', Georgia, serif;
+    --roman:       'Cormorant Garamond', Georgia, serif;
+    --sans:        'Montserrat', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: var(--roman);
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── Noise texture overlay ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ─── Scroll fade-in ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── Gold divider ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto 56px;
+    width: fit-content;
+  }
+  .divider span { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .divider span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+  .divider svg { width: 14px; height: 14px; fill: var(--gold); flex-shrink: 0; }
+
+  /* ════════════════════════════════
+     NAV
+  ════════════════════════════════ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 6vw;
+    background: linear-gradient(to bottom, rgba(14,12,9,0.95) 0%, transparent 100%);
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(14,12,9,0.97);
+    padding: 14px 6vw;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .nav-logo span { display: block; font-size: 0.55rem; letter-spacing: 0.35em; color: var(--text-muted); font-family: var(--sans); font-weight: 400; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--parchment); transition: all 0.3s; }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(14,12,9,0.98);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    backdrop-filter: blur(16px);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--parchment);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close { position: absolute; top: 24px; right: 6vw; font-size: 2rem; color: var(--gold); cursor: pointer; background: none; border: none; }
+
+  /* ════════════════════════════════
+     HERO
+  ════════════════════════════════ */
+  #hero {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 6vw 80px;
+    text-align: center;
+  }
+
+  /* Decorative radial glow */
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 80vw;
+    max-width: 900px;
+    max-height: 900px;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.09) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Ornamental top line */
+  #hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 8px 20px;
+    margin-bottom: 36px;
+    animation: fadeDown 1s ease both;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    animation: fadeDown 1s 0.15s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: var(--roman);
+    font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+    font-weight: 300;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 52px;
+    animation: fadeDown 1s 0.3s ease both;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    animation: fadeDown 1s 0.45s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    color: var(--ink);
+  }
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.12);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-gold:hover::before { opacity: 1; }
+  .btn-outline {
+    background: transparent;
+    color: var(--parchment);
+    border: 1px solid rgba(201,168,76,0.4);
+  }
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeDown 1s 0.7s ease both;
+  }
+  .hero-scroll-hint span {
+    font-family: var(--sans);
+    font-size: 0.5rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ════════════════════════════════
+     STATS BAR
+  ════════════════════════════════ */
+  .stats-bar {
+    border-top: 1px solid rgba(201,168,76,0.12);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    background: rgba(201,168,76,0.04);
+    padding: 32px 6vw;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    flex: 1 1 160px;
+    text-align: center;
+    padding: 20px 24px;
+    border-right: 1px solid rgba(201,168,76,0.12);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--sans);
+    font-size: 0.55rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* ════════════════════════════════
+     SECTIONS – common
+  ════════════════════════════════ */
+  section { padding: 100px 6vw; }
+
+  .section-eyebrow {
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-intro {
+    font-family: var(--roman);
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 64px;
+    font-weight: 300;
+  }
+
+  /* ════════════════════════════════
+     SERVICES
+  ════════════════════════════════ */
+  #services { background: var(--ink-soft); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--ink);
+    border: 1px solid rgba(201,168,76,0.08);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.25); transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(201,168,76,0.25);
+    display: grid;
+    place-items: center;
+    margin-bottom: 28px;
+    transition: background 0.4s, border-color 0.4s;
+  }
+  .service-card:hover .service-icon {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+  }
+  .service-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+  .service-number {
+    position: absolute;
+    top: 20px; right: 24px;
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 700;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    user-select: none;
+  }
+  .service-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .service-desc {
+    font-family: var(--roman);
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ════════════════════════════════
+     GALLERY
+  ════════════════════════════════ */
+  #gallery { background: var(--ink); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+    background: var(--ink-soft);
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(14,12,9,0.7) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+
+  .gi-1 { grid-column: 1 / 6; grid-row: 1; aspect-ratio: 4/3; }
+  .gi-2 { grid-column: 6 / 13; grid-row: 1; aspect-ratio: 16/9; }
+  .gi-3 { grid-column: 1 / 5; grid-row: 2; aspect-ratio: 1; }
+  .gi-4 { grid-column: 5 / 9; grid-row: 2; aspect-ratio: 1; }
+  .gi-5 { grid-column: 9 / 13; grid-row: 2; aspect-ratio: 1; }
+
+  /* ════════════════════════════════
+     TESTIMONIALS
+  ════════════════════════════════ */
+  #testimonials { background: var(--ink-soft); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .testimonial-card {
+    background: var(--ink);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 36px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(201,168,76,0.28); }
+  .quote-mark {
+    font-family: var(--serif);
+    font-size: 6rem;
+    color: rgba(201,168,76,0.12);
+    line-height: 0.7;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .testimonial-text {
+    font-family: var(--roman);
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: var(--cream);
+    font-style: italic;
+    margin-bottom: 28px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .author-name {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--parchment);
+  }
+  .author-role {
+    font-family: var(--roman);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  /* ════════════════════════════════
+     CONTACT
+  ════════════════════════════════ */
+  #contact { background: var(--ink); }
+
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .contact-info-block {
+    position: sticky;
+    top: 100px;
+  }
+  .contact-tagline {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--parchment);
+    margin-bottom: 32px;
+  }
+  .contact-tagline strong { font-style: normal; font-weight: 700; color: var(--gold); }
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    text-decoration: none;
+    transition: color 0.3s;
+    color: inherit;
+  }
+  .contact-detail:hover .cd-text { color: var(--gold); }
+  .cd-icon {
+    width: 44px; height: 44px;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .contact-detail:hover .cd-icon { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+  .cd-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .cd-label {
+    font-family: var(--sans);
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .cd-text {
+    font-family: var(--roman);
+    font-size: 1.1rem;
+    color: var(--parchment);
+    transition: color 0.3s;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label {
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .form-input, .form-textarea {
+    background: rgba(201,168,76,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--parchment);
+    font-family: var(--roman);
+    font-size: 1rem;
+    padding: 14px 18px;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+    resize: none;
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(138,122,96,0.5); }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+  .form-textarea { min-height: 120px; }
+  .form-submit {
+    align-self: flex-start;
+    font-family: var(--sans);
+  }
+
+  /* ════════════════════════════════
+     FOOTER
+  ════════════════════════════════ */
+  footer {
+    background: var(--ink-soft);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding: 60px 6vw 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto 48px;
+  }
+  .footer-brand-name {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .footer-brand-sub {
+    font-family: var(--sans);
+    font-size: 0.5rem;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .footer-about {
+    font-family: var(--roman);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .footer-col-title {
+    font-family: var(--sans);
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    font-family: var(--roman);
+    font-size: 1rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s, padding-left 0.3s;
+    display: block;
+  }
+  .footer-links a:hover { color: var(--gold); padding-left: 8px; }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.08);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .footer-copy {
+    font-family: var(--sans);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .footer-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--sans);
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .footer-location svg { width: 12px; height: 12px; stroke: var(--gold); fill: none; stroke-width: 2; }
+
+  /* ════════════════════════════════
+     ANIMATIONS
+  ════════════════════════════════ */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50%       { opacity: 0.3; transform: scaleY(0.7); }
+  }
+
+  /* ════════════════════════════════
+     RESPONSIVE
+  ════════════════════════════════ */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 48px; }
+    .contact-info-block { position: static; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid > :first-child { grid-column: 1 / -1; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gi-1, .gi-2, .gi-3, .gi-4, .gi-5 {
+      grid-column: auto;
+      grid-row: auto;
+      aspect-ratio: 4/3;
+    }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 72px 5vw; }
+    .stats-bar { flex-direction: column; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.12); }
+    .stat-item:last-child { border-bottom: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .hero-cta-group { flex-direction: column; align-items: center; }
+  }
+
+  /* Ornamental border for hero */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeDown 1s 0.6s ease both;
+  }
+  .ornament-line { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5)); }
+  .ornament-line.right { background: linear-gradient(90deg, rgba(201,168,76,0.5), transparent); }
+  .ornament svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1; opacity: 0.7; }
+
+  /* Call to action strip */
+  .cta-strip {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.03) 100%);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 64px 6vw;
+    text-align: center;
+  }
+  .cta-strip .section-title { margin-bottom: 16px; }
+  .cta-strip p {
+    font-family: var(--roman);
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+  }
+  .phone-large {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 600;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.3s;
+    margin-bottom: 28px;
+  }
+  .phone-large svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+  .phone-large:hover { color: var(--gold-light); }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    Madhur Printing Press
+    <span>Narnaul · Est. Premium Print</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#gallery" class="mob-link">Gallery</a>
+  <a href="#testimonials" class="mob-link">Reviews</a>
+  <a href="#contact" class="mob-link">Contact</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div>
+    <div class="hero-badge">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="var(--gold)"><circle cx="5" cy="5" r="5"/></svg>
+      Custom Screen Printing — Narnaul
+    </div>
+    <h1 class="hero-title">
+      Madhur<br/><em>Printing Press</em>
+    </h1>
+    <p class="hero-subtitle">Where every impression tells a story</p>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <svg viewBox="0 0 24 24"><path d="M12 2L15 9H22L16.5 13.5L18.5 21L12 17L5.5 21L7.5 13.5L2 9H9L12 2Z"/></svg>
+      <span class="ornament-line right"></span>
+    </div>
+    <div class="hero-cta-group">
+      <a href="tel:9315899305" class="btn btn-gold">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.14a16 16 0 006 6l.52-.52a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Call Us Now
+      </a>
+      <a href="#services" class="btn btn-outline">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-number">500+</div>
+    <div class="stat-label">Happy Clients</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.1s">
+    <div class="stat-number">10+</div>
+    <div class="stat-label">Years of Experience</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.2s">
+    <div class="stat-number">5★</div>
+    <div class="stat-label">Customer Rating</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.3s">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Quality Guarantee</div>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <p class="section-eyebrow reveal">What We Offer</p>
+  <h2 class="section-title reveal">Premium <em>Print</em> Services</h2>
+  <p class="section-intro reveal">From elegant wedding invitations to branded corporate stationery — crafted with precision and passion.</p>
+  <div class="divider reveal">
+    <span></span>
+    <svg viewBox="0 0 16 16"><path d="M8 1L10 6H15L11 9.5L12.5 15L8 12L3.5 15L5 9.5L1 6H6L8 1Z"/></svg>
+    <span></span>
+  </div>
+  <div class="services-grid">
+    <!-- Wedding Cards -->
+    <div class="service-card reveal">
+      <span class="service-number">01</span>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <h3 class="service-name">Wedding Cards</h3>
+      <p class="service-desc">Beautiful, high-quality wedding invitations with elegant designs and premium paper. Custom artwork, vibrant hues, and exquisite finishes to make your special day unforgettable.</p>
+    </div>
+    <!-- Business Stationery -->
+    <div class="service-card reveal" style="transition-delay:0.1s">
+      <span class="service-number">02</span>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3 class="service-name">Business Stationery</h3>
+      <p class="service-desc">Visiting cards, letterheads, bill books, and more — designed to give your brand a strong, professional identity. Crisp printing on durable, high-quality stock.</p>
+    </div>
+    <!-- Apparel Printing -->
+    <div class="service-card reveal" style="transition-delay:0.2s">
+      <span class="service-number">03</span>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg>
+      </div>
+      <h3 class="service-name">Apparel Printing</h3>
+      <p class="service-desc">Custom printing on shirts, caps, and other garments. Perfect for events, promotions, and corporate branding. Durable prints with vivid, long-lasting colors.</p>
+    </div>
+    <!-- Screen Printing -->
+    <div class="service-card reveal" style="transition-delay:0.3s">
+      <span class="service-number">04</span>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+      </div>
+      <h3 class="service-name">Screen Printing</h3>
+      <p class="service-desc">High-precision custom screen printing services in Narnaul. Ideal for bulk orders, promotional material, and specialty items requiring sharp, detailed artwork.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <p class="section-eyebrow reveal">Our Work</p>
+  <h2 class="section-title reveal">Crafted with <em>Care</em></h2>
+  <p class="section-intro reveal">A glimpse of the premium prints and designs we've created for our clients.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item gi-1 reveal">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/16798617/69b5235343f6f4.72707460_craft-paper-marriage-invitation-cards-with-folded-style-light-weight-617.jpg" alt="Craft paper wedding invitation" loading="lazy" />
+    </div>
+    <div class="gallery-item gi-2 reveal" style="transition-delay:0.1s">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/16798617/69b5248e815997.96831938_VC-EJ-5219-1.webp" alt="Premium visiting card" loading="lazy" />
+    </div>
+    <div class="gallery-item gi-3 reveal" style="transition-delay:0.15s">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/16798617/69b523153cb198.16218035_U0YvGDdw_Ida1EESS_5.webp" alt="Elegant wedding card design" loading="lazy" />
+    </div>
+    <div class="gallery-item gi-4 reveal" style="transition-delay:0.2s">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/16798617/69b5233b2d5bb5.51848682_Christian-Invite-4.jpg" alt="Christian wedding invitation" loading="lazy" />
+    </div>
+    <div class="gallery-item gi-5 reveal" style="transition-delay:0.25s">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/16798617/69b52a6809c9e8.04351425_images.jpg" alt="Wedding invitation print sample" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA STRIP ── -->
+<div class="cta-strip reveal">
+  <h2 class="section-title">Ready to <em>Print</em> Something Beautiful?</h2>
+  <p>Get in touch today for pricing, custom orders, and design consultation.</p>
+  <a href="tel:9315899305" class="phone-large">
+    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.14a16 16 0 006 6l.52-.52a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    93158 99305
+  </a>
+  <br/>
+  <a href="mailto:harikrishan198108@gmail.com" class="btn btn-outline">
+    Send an Email
+  </a>
+</div>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <p class="section-eyebrow reveal">Client Stories</p>
+  <h2 class="section-title reveal">What Our <em>Clients</em> Say</h2>
+  <div class="divider reveal">
+    <span></span>
+    <svg viewBox="0 0 16 16"><path d="M8 1L10 6H15L11 9.5L12.5 15L8 12L3.5 15L5 9.5L1 6H6L8 1Z"/></svg>
+    <span></span>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Great experience. The wedding cards were elegant and printed on premium paper. They exceeded all our expectations. Thank you for the wonderful service.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Anita Sharma</div>
+          <div class="author-role">Wedding Client</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.1s">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">I ordered custom caps and shirts for our company event. The printing was crystal clear and high quality. Highly recommend Madhur Printing Press!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div>
+          <div class="author-name">Rahul Verma</div>
+          <div class="author-role">Corporate Client</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.2s">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Very professional work. The visiting cards and bill books were printed perfectly. Great service, excellent quality, and a very fair price.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Suresh Kumar</div>
+          <div class="author-role">Business Owner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <p class="section-eyebrow reveal">Get In Touch</p>
+  <h2 class="section-title reveal">Let's Create <em>Together</em></h2>
+  <p class="section-intro reveal">Have a project in mind? Reach out and let's discuss how we can make it extraordinary.</p>
+  <div class="contact-wrapper">
+    <div class="contact-info-block reveal">
+      <p class="contact-tagline">Every great print begins with a <strong>conversation.</strong></p>
+      <a href="tel:9315899305" class="contact-detail">
+        <div class="cd-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.14a16 16 0 006 6l.52-.52a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="cd-label">Phone</div>
+          <div class="cd-text">93158 99305</div>
+        </div>
+      </a>
+      <a href="mailto:harikrishan198108@gmail.com" class="contact-detail">
+        <div class="cd-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="cd-label">Email</div>
+          <div class="cd-text">harikrishan198108@gmail.com</div>
+        </div>
+      </a>
+      <div class="contact-detail" style="cursor:default">
+        <div class="cd-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="cd-label">Location</div>
+          <div class="cd-text">Narnaul, Haryana</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="contact-form">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" type="text" placeholder="Full name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" type="tel" placeholder="+91 00000 00000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Required</label>
+          <select class="form-input" style="appearance:none;cursor:pointer;">
+            <option value="" disabled selected>Select a service</option>
+            <option>Wedding Cards</option>
+            <option>Business Stationery</option>
+            <option>Apparel Printing</option>
+            <option>Screen Printing</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us about your project…"></textarea>
+        </div>
+        <a href="tel:9315899305" class="btn btn-gold form-submit">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.14a16 16 0 006 6l.52-.52a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call to Place Order
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="reveal">
+      <div class="footer-brand-name">Madhur Printing Press</div>
+      <div class="footer-brand-sub">Narnaul · Premium Print Services</div>
+      <p class="footer-about">Bringing ideas to life through exceptional print craftsmanship. From wedding invitations to corporate stationery, we deliver quality you can touch.</p>
+    </div>
+    <div class="reveal" style="transition-delay:0.1s">
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Wedding Cards</a></li>
+        <li><a href="#services">Visiting Cards</a></li>
+        <li><a href="#services">Bill Books & Letterheads</a></li>
+        <li><a href="#services">Apparel Printing</a></li>
+        <li><a href="#services">Screen Printing</a></li>
+      </ul>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:9315899305">93158 99305</a></li>
+        <li><a href="mailto:harikrishan198108@gmail.com">harikrishan198108@gmail.com</a></li>
+        <li><a href="#contact">Narnaul, Haryana</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Madhur Printing Press · All Rights Reserved</span>
+    <span class="footer-location">
+      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Narnaul, Haryana, India
+    </span>
+  </div>
+</footer>
+
+<script>
+  // ── Nav scroll behaviour ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Mobile menu ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mob-link').forEach(l => {
+    l.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => io.observe(r));
+</script>
+</body>
+</html>
